@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; connect-src 'self'; img-src 'self' blob:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; frame-src https://embed.music.apple.com https://open.spotify.com; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="For TP">
+<title>For TP</title>
+<link rel="icon" href="pictures/heart.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Charm&family=Host+Grotesk:wght@400;500&family=WindSong:wght@500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- The envelope with the passcode -->
+<main id="envelope">
+  <figure class="inside"><img id="insidePhoto" alt=""><figcaption data-words="envelope.caption"></figcaption></figure>
+  <div class="pocket">
+    <form id="form">
+      <h1><label for="code">Enter the passcode</label></h1>
+      <p class="hint">Hint: Restaurant of our first date<br>(all lowercase, no spaces)</p>
+      <div class="field"><input id="code" type="password" placeholder=" " autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-describedby="error"><button type="button" id="showCode">Show</button></div>
+      <p id="error" role="alert"></p>
+      <button class="button" id="open">Open</button>
+    </form>
+  </div>
+  <div class="flap"><picture><source media="(min-width: 760px)" srcset="pictures/flap-wide.svg"><img src="pictures/flap.svg" alt=""></picture><span>TP</span></div>
+  <button class="button" id="next" data-words="envelope.next"></button>
+</main>
+
+<!-- The question -->
+<section class="page" id="question" hidden>
+  <header class="top"><h1 tabindex="-1" data-words="question.title"></h1></header>
+  <div class="lace"></div>
+  <div class="answers">
+    <button id="yes">Yes</button>
+    <button id="no"><span>No</span></button>
+  </div>
+</section>
+
+<!-- Home -->
+<section class="page" id="home" hidden>
+  <header class="top"><h1 tabindex="-1" data-words="home.title"></h1><p data-words="home.line"></p></header>
+  <div class="lace"><button id="hiddenHeart" aria-label="A tiny heart"><img src="pictures/heart-light.svg" alt=""></button></div>
+  <div class="body">
+    <nav class="icons">
+      <a href="#letter"><img src="pictures/letter.svg" alt=""><span data-words="letterPage.title"></span></a>
+      <a href="#photos"><img src="pictures/photos.svg" alt=""><span data-words="photosPage.title"></span></a>
+      <a href="#songs"><img src="pictures/songs.svg" alt=""><span data-words="songs.title"></span></a>
+      <a href="#story"><img src="pictures/story.svg" alt=""><span data-words="story.title"></span></a>
+      <a href="#reasons"><img src="pictures/reasons.svg" alt=""><span data-words="reasonsPage.title"></span></a>
+      <a href="#quiz"><img src="pictures/quiz.svg" alt=""><span data-words="quizPage.title"></span></a>
+    </nav>
+    <button class="link" id="seal">Seal the envelope</button>
+  </div>
+</section>
+
+<!-- Love letter -->
+<section class="page striped" id="letter" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="letterPage.title"></h1></header>
+  <div class="lace"></div>
+  <div class="body"><article class="paper handwriting" id="letterText"></article></div>
+</section>
+
+<!-- Photos -->
+<section class="page" id="photos" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="photosPage.title"></h1><p data-words="photosPage.line"></p></header>
+  <div class="lace"></div>
+  <div class="body"><div id="scrapbook"></div></div>
+</section>
+
+<!-- Songs -->
+<section class="page blush" id="songs" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="songs.title"></h1><p data-words="songs.line"></p></header>
+  <div class="lace"></div>
+  <div class="body player">
+    <button id="recordPlayer" aria-label="Play or stop the record">
+      <span class="record"><img src="pictures/record.svg" alt=""><b>TP</b></span>
+      <img class="needle" src="pictures/needle.svg" alt="">
+    </button>
+    <p class="note" id="playing" data-words="songs.playing" hidden></p>
+    <div id="music"></div>
+    <a class="link" id="playlist" target="_blank" rel="noopener noreferrer">Open the playlist in Apple Music</a>
+  </div>
+</section>
+
+<!-- Our story -->
+<section class="page white" id="story" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="story.title"></h1></header>
+  <div class="lace"></div>
+  <div class="body">
+    <div class="counter"><b id="days"></b><i data-words="story.counter"></i><p id="clock"></p></div>
+    <div id="timeline"></div>
+  </div>
+</section>
+
+<!-- The deck of cards -->
+<section class="page" id="reasons" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="reasonsPage.title"></h1></header>
+  <div class="lace"></div>
+  <div class="body cards">
+    <button id="deck" aria-live="polite"><span class="card cardBack"><b>TP</b>Tap to draw a card</span></button>
+    <div class="controls" id="cardControls" hidden><button class="link" id="previousCard">Previous</button><span id="cardCount"></span><button class="link" id="nextCard">Next</button></div>
+  </div>
+</section>
+
+<!-- Quiz -->
+<section class="page striped" id="quiz" hidden>
+  <header class="top"><a class="back" href="#home">Back</a><h1 tabindex="-1" data-words="quizPage.title"></h1><p data-words="quizPage.start"></p></header>
+  <div class="lace"></div>
+  <div class="body">
+    <div class="paper" id="quizSheet">
+      <p id="quizCount"></p>
+      <progress id="quizProgress"></progress>
+      <h2 id="quizQuestion"></h2>
+      <div id="choices"></div>
+      <p id="reaction" aria-live="polite"></p>
+      <button class="button" id="nextQuestion"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Pop-ups: a photo up close, and the hidden heart -->
+<dialog id="photoViewer">
+  <button id="flipCard"><span class="front"><img id="bigPhoto" alt=""></span><span class="rear" id="photoCaption"></span></button>
+  <div class="controls"><button class="link" id="previousPhoto">Previous</button><button class="link" id="nextPhoto">Next</button><button class="link" id="closePhoto">Close</button></div>
+</dialog>
+<dialog id="heartNote">
+  <div class="paper"><h2 data-words="hiddenHeart.title"></h2><div class="note" id="heartText"></div><button class="button" id="closeHeart">Close</button></div>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

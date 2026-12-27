@@ -1,0 +1,7 @@
+# Private. These must never go on GitHub.
+my-content.mjs
+photos-original/
+*.pdf
+*.heic
+*.HEIC
+.claude/
